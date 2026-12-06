@@ -50,13 +50,29 @@ header {
             color: white;
             font-size: 16px;
             font-family: 'mediumItalic';
-            transition: transform 0.3s easy;
+            transition: transform 0.3s ease;
+            position: relative;
 
+            &:after{
+                content: "";
+                position: absolute;
+                left: 0;
+                bottom: -4px;
+                width: 0;
+                height: 1px;
+                background-color: #e2c581;
+                transition: width 0.3s ease;
+            }
 
             &:hover{
                 color: #e2c581;
                 transform:  scale(1.1);
+                 &:after{
+                width: 100%;
             }
+            }
+           
+
         }
 
     }
@@ -65,11 +81,26 @@ header {
         font-size: 20px;
         color: white;
         font-family: 'boldItalic';
-        transition: transform 0.3s easy;
+        transition: transform 0.3s ease;
+        position: relative;
+
+            &:after{
+                content: "";
+                position: absolute;
+                left: 0;
+                bottom: -4px;
+                width: 0;
+                height: 1px;
+                background-color: #e2c581;
+                transition: width 0.3s ease;
+            }
     
         &:hover{
             color: #e2c581;
-            transform:  scale(1.1)
+            transform:  scale(1.1);
+            &:after{
+                width: 100%;
+            }
         }
     }
 
@@ -90,8 +121,8 @@ header {
         box-shadow:5px 5px 5px rgb(42, 14, 2);
         transform: scale(1.1);
         border: 1px solid rgb(42, 14, 2);
-    }
 
+    }
 }
 
 main{
@@ -101,12 +132,11 @@ main{
     section {
         width: 100%;
         height: 100vh;
-        background-image: url(./photos/toan-vo-WsYuCIvtaxk-unsplash.jpg);
+        background-image: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url(./photos/toan-vo-WsYuCIvtaxk-unsplash.jpg);
         background-repeat: no-repeat;
         background-size: cover;
-        background-attachment: fixed;
+        background-attachment: scroll;
         background-position: center;
-
         .container{
             height: 100%;
             width: 80%;
@@ -148,5 +178,206 @@ main{
 
         }
     }
+
+    .fresh{
+        width: 100%;
+        height: auto;
+        background-image: url(./photos/davi-moreira-t7itPRh7Kkg-unsplash.jpg);
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-attachment: scroll;
+        background-position: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding-top: 100px;
+
+         h2{
+            font-size:  50px;
+            font-family: 'boldItalic';
+            color: whitesmoke;
+            margin-bottom: 40px;
+         }
+         h2:nth-child(3){
+            padding-top: 60px;
+            padding-bottom: 40px;
+         }
+        
+        .fresh-container{
+            height: auto;
+            width: 80%;
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            margin: auto;
+
+            img{                
+                max-width: 250px;
+                height: 360px;
+                border-radius: 10px;
+                transition: transform 0.4s easy;
+            }
+
+            .firstimg{
+                transform: rotate(5deg);
+                box-shadow: 5px 5px 5px #444862;
+                &:hover{
+                    transform: scale(1.1);
+                    box-shadow: none;
+                    cursor: pointer;
+                }
+            }
+            .secondimg{
+                transform: rotate(-5deg);
+                box-shadow: -5px 5px 5px #4f432d;
+                &:hover{
+                    transform: scale(1.1);
+                    box-shadow: none;
+                    cursor: pointer;
+
+                }
+            }
+            .thirdimg{
+                transform: rotate(5deg);
+                box-shadow: 5px 5px 5px #473210;
+                &:hover{
+                    transform: scale(1.1);
+                    box-shadow: none;
+                    cursor: pointer;
+                }
+            }
+        }
+        .coffee-lifestyle{
+            width: 100%;
+            height: auto;
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 60px;
+
+            .firstpart, .secondpart{
+                max-width: 250px;
+                height: 400px;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                padding-top: 40px;
+                padding-bottom: 30px;
+                
+                .firstpart1, .firstpart2, .secondpart1, .secondpart2{
+                    display: flex;
+                    flex-direction: column;
+                    gap: 10px;
+                    background-color: rgba(wheat, 0.5);
+                    padding: 5px;
+                    box-shadow: 5px 5px 5px rgb(246, 180, 57);
+                    &:hover{
+                    transform: scale(1.1);
+
+                    }
+                    h3{
+                        font-size: 20px;
+                        color:rgb(255, 255, 255);
+                        font-family: 'mediumItalic';
+                        text-align: center;
+                    }
+                    span{
+                        display: flex;
+                        flex-wrap: wrap;
+                        font-size: 20px;
+                        color:#473210;
+                        font-family: 'italic';
+                        
+                    }
+                }
+                .firstpart2, .secondpart2{
+                    position: relative;
+                    right: -30px;
+                }
+                .secondpart1, .firstpart1{
+                    position: relative;
+                    right: 30px;
+                }
+                .secondpart1{
+                    top: 20px;
+                }
+                .secondpart2{
+                    top: 10px;
+                }
+                .firstpart2{
+                    top: -20px;
+                }
+                .firstpart1{
+                    top: -10px;
+                }
+
+
+            }
+
+            .coffe-hand{
+                width: 300px;
+                height: auto;
+                box-shadow: 5px 5px 5px rgb(48, 6, 6);
+                &:hover{
+                    transform: scale(1.1);
+                    box-shadow:none;
+                
+                }
+            }
+
+
+        }
+
+    }
+    
+    .card-section{
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: row;
+        justify-content: space-evenly;
+        gap: 15px;
+
+        .capuccino, .cinnamon-latte, .iced-americano-with-milk, .mocha{
+            max-width: 300px;
+            display: flex;
+            flex-direction: column;
+            background-image: linear-gradient(#E49637, wheat ,#E49637);
+            padding: 10px;
+            img{
+                width: 100%;
+                height: 256px;
+                border-radius: 100%;
+            }
+            .name{
+                width: 100%;
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between;
+                padding-top: 20px;
+                padding-bottom: 15px;
+                h4, p{
+                    font-size: 20px;
+                    color:#513903;
+                    font-family: 'medium';
+                }
+                
+            }
+            p{
+                font-size: 18px;
+                font-family: 'medium';
+                color:rgb(59, 25, 16);
+            }
+        }
+    }
+}
+
+
+@media (max-width: 1250px){
 
 }

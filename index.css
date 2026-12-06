@@ -49,21 +49,49 @@ header .navigation ul a {
   color: white;
   font-size: 16px;
   font-family: "mediumItalic";
-  transition: transform 0.3s easy;
+  transition: transform 0.3s ease;
+  position: relative;
+}
+header .navigation ul a:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 1px;
+  background-color: #e2c581;
+  transition: width 0.3s ease;
 }
 header .navigation ul a:hover {
   color: #e2c581;
   transform: scale(1.1);
 }
+header .navigation ul a:hover:after {
+  width: 100%;
+}
 header h2 {
   font-size: 20px;
   color: white;
   font-family: "boldItalic";
-  transition: transform 0.3s easy;
+  transition: transform 0.3s ease;
+  position: relative;
+}
+header h2:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 1px;
+  background-color: #e2c581;
+  transition: width 0.3s ease;
 }
 header h2:hover {
   color: #e2c581;
   transform: scale(1.1);
+}
+header h2:hover:after {
+  width: 100%;
 }
 
 main section .container .buttons .second, main section .container .buttons .first {
@@ -90,10 +118,10 @@ main {
 main section {
   width: 100%;
   height: 100vh;
-  background-image: url(./photos/toan-vo-WsYuCIvtaxk-unsplash.jpg);
+  background-image: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url(./photos/toan-vo-WsYuCIvtaxk-unsplash.jpg);
   background-repeat: no-repeat;
   background-size: cover;
-  background-attachment: fixed;
+  background-attachment: scroll;
   background-position: center;
 }
 main section .container {
@@ -125,4 +153,181 @@ main section .container .buttons {
   display: flex;
   flex-direction: row;
   gap: 50px;
+}
+main .fresh {
+  width: 100%;
+  height: auto;
+  background-image: url(./photos/davi-moreira-t7itPRh7Kkg-unsplash.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: scroll;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: 100px;
+}
+main .fresh h2 {
+  font-size: 50px;
+  font-family: "boldItalic";
+  color: whitesmoke;
+  margin-bottom: 40px;
+}
+main .fresh h2:nth-child(3) {
+  padding-top: 60px;
+  padding-bottom: 40px;
+}
+main .fresh .fresh-container {
+  height: auto;
+  width: 80%;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  margin: auto;
+}
+main .fresh .fresh-container img {
+  max-width: 250px;
+  height: 360px;
+  border-radius: 10px;
+  transition: transform 0.4s easy;
+}
+main .fresh .fresh-container .firstimg {
+  transform: rotate(5deg);
+  box-shadow: 5px 5px 5px #444862;
+}
+main .fresh .fresh-container .firstimg:hover {
+  transform: scale(1.1);
+  box-shadow: none;
+  cursor: pointer;
+}
+main .fresh .fresh-container .secondimg {
+  transform: rotate(-5deg);
+  box-shadow: -5px 5px 5px #4f432d;
+}
+main .fresh .fresh-container .secondimg:hover {
+  transform: scale(1.1);
+  box-shadow: none;
+  cursor: pointer;
+}
+main .fresh .fresh-container .thirdimg {
+  transform: rotate(5deg);
+  box-shadow: 5px 5px 5px #473210;
+}
+main .fresh .fresh-container .thirdimg:hover {
+  transform: scale(1.1);
+  box-shadow: none;
+  cursor: pointer;
+}
+main .fresh .coffee-lifestyle {
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 60px;
+}
+main .fresh .coffee-lifestyle .firstpart, main .fresh .coffee-lifestyle .secondpart {
+  max-width: 250px;
+  height: 400px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 40px;
+  padding-bottom: 30px;
+}
+main .fresh .coffee-lifestyle .firstpart .firstpart1, main .fresh .coffee-lifestyle .firstpart .firstpart2, main .fresh .coffee-lifestyle .firstpart .secondpart1, main .fresh .coffee-lifestyle .firstpart .secondpart2, main .fresh .coffee-lifestyle .secondpart .firstpart1, main .fresh .coffee-lifestyle .secondpart .firstpart2, main .fresh .coffee-lifestyle .secondpart .secondpart1, main .fresh .coffee-lifestyle .secondpart .secondpart2 {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background-color: rgba(245, 222, 179, 0.5);
+  padding: 5px;
+  box-shadow: 5px 5px 5px rgb(246, 180, 57);
+}
+main .fresh .coffee-lifestyle .firstpart .firstpart1:hover, main .fresh .coffee-lifestyle .firstpart .firstpart2:hover, main .fresh .coffee-lifestyle .firstpart .secondpart1:hover, main .fresh .coffee-lifestyle .firstpart .secondpart2:hover, main .fresh .coffee-lifestyle .secondpart .firstpart1:hover, main .fresh .coffee-lifestyle .secondpart .firstpart2:hover, main .fresh .coffee-lifestyle .secondpart .secondpart1:hover, main .fresh .coffee-lifestyle .secondpart .secondpart2:hover {
+  transform: scale(1.1);
+}
+main .fresh .coffee-lifestyle .firstpart .firstpart1 h3, main .fresh .coffee-lifestyle .firstpart .firstpart2 h3, main .fresh .coffee-lifestyle .firstpart .secondpart1 h3, main .fresh .coffee-lifestyle .firstpart .secondpart2 h3, main .fresh .coffee-lifestyle .secondpart .firstpart1 h3, main .fresh .coffee-lifestyle .secondpart .firstpart2 h3, main .fresh .coffee-lifestyle .secondpart .secondpart1 h3, main .fresh .coffee-lifestyle .secondpart .secondpart2 h3 {
+  font-size: 20px;
+  color: rgb(255, 255, 255);
+  font-family: "mediumItalic";
+  text-align: center;
+}
+main .fresh .coffee-lifestyle .firstpart .firstpart1 span, main .fresh .coffee-lifestyle .firstpart .firstpart2 span, main .fresh .coffee-lifestyle .firstpart .secondpart1 span, main .fresh .coffee-lifestyle .firstpart .secondpart2 span, main .fresh .coffee-lifestyle .secondpart .firstpart1 span, main .fresh .coffee-lifestyle .secondpart .firstpart2 span, main .fresh .coffee-lifestyle .secondpart .secondpart1 span, main .fresh .coffee-lifestyle .secondpart .secondpart2 span {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 20px;
+  color: #473210;
+  font-family: "italic";
+}
+main .fresh .coffee-lifestyle .firstpart .firstpart2, main .fresh .coffee-lifestyle .firstpart .secondpart2, main .fresh .coffee-lifestyle .secondpart .firstpart2, main .fresh .coffee-lifestyle .secondpart .secondpart2 {
+  position: relative;
+  right: -30px;
+}
+main .fresh .coffee-lifestyle .firstpart .secondpart1, main .fresh .coffee-lifestyle .firstpart .firstpart1, main .fresh .coffee-lifestyle .secondpart .secondpart1, main .fresh .coffee-lifestyle .secondpart .firstpart1 {
+  position: relative;
+  right: 30px;
+}
+main .fresh .coffee-lifestyle .firstpart .secondpart1, main .fresh .coffee-lifestyle .secondpart .secondpart1 {
+  top: 20px;
+}
+main .fresh .coffee-lifestyle .firstpart .secondpart2, main .fresh .coffee-lifestyle .secondpart .secondpart2 {
+  top: 10px;
+}
+main .fresh .coffee-lifestyle .firstpart .firstpart2, main .fresh .coffee-lifestyle .secondpart .firstpart2 {
+  top: -20px;
+}
+main .fresh .coffee-lifestyle .firstpart .firstpart1, main .fresh .coffee-lifestyle .secondpart .firstpart1 {
+  top: -10px;
+}
+main .fresh .coffee-lifestyle .coffe-hand {
+  width: 300px;
+  height: auto;
+  box-shadow: 5px 5px 5px rgb(48, 6, 6);
+}
+main .fresh .coffee-lifestyle .coffe-hand:hover {
+  transform: scale(1.1);
+  box-shadow: none;
+}
+main .card-section {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  justify-content: space-evenly;
+  gap: 15px;
+}
+main .card-section .capuccino, main .card-section .cinnamon-latte, main .card-section .iced-americano-with-milk, main .card-section .mocha {
+  max-width: 300px;
+  display: flex;
+  flex-direction: column;
+  background-image: linear-gradient(#E49637, wheat, #E49637);
+  padding: 10px;
+}
+main .card-section .capuccino img, main .card-section .cinnamon-latte img, main .card-section .iced-americano-with-milk img, main .card-section .mocha img {
+  width: 100%;
+  height: 256px;
+  border-radius: 100%;
+}
+main .card-section .capuccino .name, main .card-section .cinnamon-latte .name, main .card-section .iced-americano-with-milk .name, main .card-section .mocha .name {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding-top: 20px;
+  padding-bottom: 15px;
+}
+main .card-section .capuccino .name h4, main .card-section .capuccino .name p, main .card-section .cinnamon-latte .name h4, main .card-section .cinnamon-latte .name p, main .card-section .iced-americano-with-milk .name h4, main .card-section .iced-americano-with-milk .name p, main .card-section .mocha .name h4, main .card-section .mocha .name p {
+  font-size: 20px;
+  color: #513903;
+  font-family: "medium";
+}
+main .card-section .capuccino p, main .card-section .cinnamon-latte p, main .card-section .iced-americano-with-milk p, main .card-section .mocha p {
+  font-size: 18px;
+  font-family: "medium";
+  color: rgb(59, 25, 16);
 }/*# sourceMappingURL=index.css.map */
