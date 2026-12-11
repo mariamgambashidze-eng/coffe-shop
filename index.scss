@@ -53,7 +53,7 @@ header {
             transition: transform 0.3s ease;
             position: relative;
 
-            &:after{
+            &::after{
                 content: "";
                 position: absolute;
                 left: 0;
@@ -148,12 +148,14 @@ main{
             gap: 40px;
 
             h1{
+                animation: fade 2s ease-out both;
                 font-size: 53px;
                 text-align: center;
                 color: rgb(255, 255, 255);
                 font-family: 'boldItalic';
             }
             span{
+                animation: fade 2s ease-out 0.3s both;
                 max-width: 900px;
                 font-size: 18px;
                 color: white;
@@ -164,6 +166,8 @@ main{
             }
 
             .buttons{
+                animation: fade 2s ease-out 0.8s both;
+
                 display: flex;
                 flex-direction: row;
                 gap: 50px;
@@ -175,6 +179,7 @@ main{
                     @extend %button-base; 
                 }
             }
+
 
         }
     }
@@ -196,8 +201,35 @@ main{
          h2{
             font-size:  50px;
             font-family: 'boldItalic';
-            color: whitesmoke;
+            color: rgb(68, 30, 30);
             margin-bottom: 40px;
+           
+            position: relative;
+            display: inline-block;
+            align-items: center;
+            &::before{
+                content: "";
+                position: absolute;
+                top: 50%;
+                right: 100%;
+                margin-right: 15px;
+                width: 80px;
+                height: 4px;
+                background-color: #30260e;
+                border-radius: 5px;
+            }
+
+            &::after{
+                content: "";
+                position: absolute;
+                top: 50%;
+                left: 100%;
+                margin-left: 15px;
+                width: 80px;
+                height: 4px;
+                background-color: #30260e;
+                border-radius: 5px;
+            }
          }
          h2:nth-child(3){
             padding-top: 60px;
@@ -222,34 +254,38 @@ main{
                 transition: transform 0.4s easy;
             }
 
-            .firstimg{
-                transform: rotate(5deg);
-                box-shadow: 5px 5px 5px #444862;
-                &:hover{
-                    transform: scale(1.1);
-                    box-shadow: none;
-                    cursor: pointer;
-                }
-            }
-            .secondimg{
-                transform: rotate(-5deg);
-                box-shadow: -5px 5px 5px #4f432d;
-                &:hover{
-                    transform: scale(1.1);
-                    box-shadow: none;
-                    cursor: pointer;
+            .firstimg-container, .thirdimg-container{
+                animation: move 2s ease-out both;
+                .firstimg, .thirdimg{
+                    &:hover{
+                        transform: rotate(-5deg) scale(1.1); 
+                        box-shadow: none;
+                        cursor: pointer;        
+                    }
 
                 }
-            }
-            .thirdimg{
-                transform: rotate(5deg);
-                box-shadow: 5px 5px 5px #473210;
-                &:hover{
-                    transform: scale(1.1);
-                    box-shadow: none;
-                    cursor: pointer;
+                .firstimg{
+                    box-shadow: 5px 5px 5px #444862;         
+                }
+                .thirdimg{               
+                    box-shadow: 5px 5px 5px #473210;              
                 }
             }
+            .secondimg-container{
+                animation: comeIn 2s ease-out both;                
+
+                .secondimg{
+                    box-shadow: -5px 5px 5px #4f432d;
+
+                    &:hover{
+                        box-shadow: none;
+                        cursor: pointer;
+                        transform: rotate(5deg) scale(1.1);                     
+                    }
+                }
+
+            }
+            
         }
         .coffee-lifestyle{
             width: 100%;
@@ -283,7 +319,8 @@ main{
                     }
                     h3{
                         font-size: 20px;
-                        color:rgb(255, 255, 255);
+                        // color:rgb(255, 255, 255);
+                        color: rgb(49, 18, 18);
                         font-family: 'mediumItalic';
                         text-align: center;
                     }
@@ -335,20 +372,28 @@ main{
         }
 
     }
-    
     .card-section{
-        display: flex;
-        flex-wrap: wrap;
-        flex-direction: row;
-        justify-content: space-evenly;
+        // display: flex;
+        // flex-wrap: wrap;
+        // flex-direction: row;
         gap: 15px;
-
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(auto-fit,300px);
+        justify-content: space-evenly;
+        padding-left: 20px;
+        padding-right: 20px;
+        // margin:auto;
         .capuccino, .cinnamon-latte, .iced-americano-with-milk, .mocha{
             max-width: 300px;
             display: flex;
             flex-direction: column;
             background-image: linear-gradient(#E49637, wheat ,#E49637);
             padding: 10px;
+            &:hover{
+                transform: scale(1.1);
+                
+            }
             img{
                 width: 100%;
                 height: 256px;
@@ -377,7 +422,131 @@ main{
     }
 }
 
+footer{
+    width: 100%;
+    height: 100vh;
 
+    background-image: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url(./photos/coffee-shop-blur-drink-cup-cafe-hot-coffee-espresso-beverage-latte-table-cappuccino-white-caffeine-shop-background_184808-1298.avif);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: scroll;
+    background-position: center;
+
+    section{
+        width: 100%;
+        height:100%;
+        display: flex;
+        flex-direction: row-reverse;
+        align-items: flex-start;
+        justify-content: space-between;
+        margin: auto;
+        padding: 80px;
+
+        form{
+           display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 50px;
+            h3{
+                font-size: 32px;
+                color: #e2c581;
+                font-family: 'mediumItalic';
+            }
+           .name-lastname, .email-phone{
+                display: flex;
+                flex-direction: row;
+                gap: 30px;
+
+                input{
+                    height: 30px;
+                    width: 200px;
+                    padding-left: 10px;
+                    color: #e2c581;
+                    font-family: 'italic';
+                    font-size: 20px;
+                    background-color: transparent;
+                    border: none;
+                    border-bottom: 2px solid rgb(62, 41, 41);
+
+                    &::placeholder{
+                        font-size: 20px;
+                        color: #e2c581;
+                        font-family: 'italic';
+                        &:active{
+                            color: rgba(#e2c581, 0.50);
+                        }
+                        
+                    }
+                    &:hover{
+                        cursor: pointer;
+                        background-color: rgba(#30260e, 0.5);
+                        backdrop-filter: blur(8px);
+                        border:2px solid #4f432d;
+                    }
+                    
+                }
+
+            }   
+            
+            button{
+                padding: 20px 16px;
+                width: 200px;
+                color: #e2c581;
+                font-size: 25px;
+                font-family: 'italic';
+                border: none;
+                border-bottom:1px solid rgb(62, 41, 41);
+                background-color: transparent;
+                letter-spacing: 0.1em;
+                
+                &:hover{
+                    background-color: rgba(#30260e, 0.5);
+                    border: 2px solid #251f14;
+                }
+            }
+
+        }
+
+        .navigation{}
+
+    }
+
+    
+
+}
+
+
+
+@keyframes move {
+    0%{
+        transform: translateX(-100%);
+        box-shadow: none;
+    }
+    100%{
+        transform: translateX(0);
+        transform: rotate(5deg);
+    }
+}
+@keyframes comeIn {
+    0%{
+        transform: translateX(200px);
+    }
+    100%{
+        transform: translateX(0);
+        transform: rotate(-5deg);
+    }
+}
+
+@keyframes fade {
+    0%{
+        opacity: 0;
+        transform: translateY(50vh);
+    }
+    100%{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 @media (max-width: 1250px){
 
 }

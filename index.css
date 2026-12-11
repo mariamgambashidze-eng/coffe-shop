@@ -52,7 +52,7 @@ header .navigation ul a {
   transition: transform 0.3s ease;
   position: relative;
 }
-header .navigation ul a:after {
+header .navigation ul a::after {
   content: "";
   position: absolute;
   left: 0;
@@ -135,12 +135,14 @@ main section .container {
   gap: 40px;
 }
 main section .container h1 {
+  animation: fade 2s ease-out both;
   font-size: 53px;
   text-align: center;
   color: rgb(255, 255, 255);
   font-family: "boldItalic";
 }
 main section .container span {
+  animation: fade 2s ease-out 0.3s both;
   max-width: 900px;
   font-size: 18px;
   color: white;
@@ -150,6 +152,7 @@ main section .container span {
   font-family: "medium";
 }
 main section .container .buttons {
+  animation: fade 2s ease-out 0.8s both;
   display: flex;
   flex-direction: row;
   gap: 50px;
@@ -171,8 +174,33 @@ main .fresh {
 main .fresh h2 {
   font-size: 50px;
   font-family: "boldItalic";
-  color: whitesmoke;
+  color: rgb(68, 30, 30);
   margin-bottom: 40px;
+  position: relative;
+  display: inline-block;
+  align-items: center;
+}
+main .fresh h2::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  margin-right: 15px;
+  width: 80px;
+  height: 4px;
+  background-color: #30260e;
+  border-radius: 5px;
+}
+main .fresh h2::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  margin-left: 15px;
+  width: 80px;
+  height: 4px;
+  background-color: #30260e;
+  border-radius: 5px;
 }
 main .fresh h2:nth-child(3) {
   padding-top: 60px;
@@ -195,32 +223,30 @@ main .fresh .fresh-container img {
   border-radius: 10px;
   transition: transform 0.4s easy;
 }
-main .fresh .fresh-container .firstimg {
-  transform: rotate(5deg);
+main .fresh .fresh-container .firstimg-container, main .fresh .fresh-container .thirdimg-container {
+  animation: move 2s ease-out both;
+}
+main .fresh .fresh-container .firstimg-container .firstimg:hover, main .fresh .fresh-container .firstimg-container .thirdimg:hover, main .fresh .fresh-container .thirdimg-container .firstimg:hover, main .fresh .fresh-container .thirdimg-container .thirdimg:hover {
+  transform: rotate(-5deg) scale(1.1);
+  box-shadow: none;
+  cursor: pointer;
+}
+main .fresh .fresh-container .firstimg-container .firstimg, main .fresh .fresh-container .thirdimg-container .firstimg {
   box-shadow: 5px 5px 5px #444862;
 }
-main .fresh .fresh-container .firstimg:hover {
-  transform: scale(1.1);
-  box-shadow: none;
-  cursor: pointer;
-}
-main .fresh .fresh-container .secondimg {
-  transform: rotate(-5deg);
-  box-shadow: -5px 5px 5px #4f432d;
-}
-main .fresh .fresh-container .secondimg:hover {
-  transform: scale(1.1);
-  box-shadow: none;
-  cursor: pointer;
-}
-main .fresh .fresh-container .thirdimg {
-  transform: rotate(5deg);
+main .fresh .fresh-container .firstimg-container .thirdimg, main .fresh .fresh-container .thirdimg-container .thirdimg {
   box-shadow: 5px 5px 5px #473210;
 }
-main .fresh .fresh-container .thirdimg:hover {
-  transform: scale(1.1);
+main .fresh .fresh-container .secondimg-container {
+  animation: comeIn 2s ease-out both;
+}
+main .fresh .fresh-container .secondimg-container .secondimg {
+  box-shadow: -5px 5px 5px #4f432d;
+}
+main .fresh .fresh-container .secondimg-container .secondimg:hover {
   box-shadow: none;
   cursor: pointer;
+  transform: rotate(5deg) scale(1.1);
 }
 main .fresh .coffee-lifestyle {
   width: 100%;
@@ -254,7 +280,7 @@ main .fresh .coffee-lifestyle .firstpart .firstpart1:hover, main .fresh .coffee-
 }
 main .fresh .coffee-lifestyle .firstpart .firstpart1 h3, main .fresh .coffee-lifestyle .firstpart .firstpart2 h3, main .fresh .coffee-lifestyle .firstpart .secondpart1 h3, main .fresh .coffee-lifestyle .firstpart .secondpart2 h3, main .fresh .coffee-lifestyle .secondpart .firstpart1 h3, main .fresh .coffee-lifestyle .secondpart .firstpart2 h3, main .fresh .coffee-lifestyle .secondpart .secondpart1 h3, main .fresh .coffee-lifestyle .secondpart .secondpart2 h3 {
   font-size: 20px;
-  color: rgb(255, 255, 255);
+  color: rgb(49, 18, 18);
   font-family: "mediumItalic";
   text-align: center;
 }
@@ -295,11 +321,13 @@ main .fresh .coffee-lifestyle .coffe-hand:hover {
   box-shadow: none;
 }
 main .card-section {
-  display: flex;
-  flex-wrap: wrap;
-  flex-direction: row;
-  justify-content: space-evenly;
   gap: 15px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, 300px);
+  justify-content: space-evenly;
+  padding-left: 20px;
+  padding-right: 20px;
 }
 main .card-section .capuccino, main .card-section .cinnamon-latte, main .card-section .iced-americano-with-milk, main .card-section .mocha {
   max-width: 300px;
@@ -307,6 +335,9 @@ main .card-section .capuccino, main .card-section .cinnamon-latte, main .card-se
   flex-direction: column;
   background-image: linear-gradient(#E49637, wheat, #E49637);
   padding: 10px;
+}
+main .card-section .capuccino:hover, main .card-section .cinnamon-latte:hover, main .card-section .iced-americano-with-milk:hover, main .card-section .mocha:hover {
+  transform: scale(1.1);
 }
 main .card-section .capuccino img, main .card-section .cinnamon-latte img, main .card-section .iced-americano-with-milk img, main .card-section .mocha img {
   width: 100%;
@@ -330,4 +361,117 @@ main .card-section .capuccino p, main .card-section .cinnamon-latte p, main .car
   font-size: 18px;
   font-family: "medium";
   color: rgb(59, 25, 16);
+}
+
+footer {
+  width: 100%;
+  height: 100vh;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url(./photos/coffee-shop-blur-drink-cup-cafe-hot-coffee-espresso-beverage-latte-table-cappuccino-white-caffeine-shop-background_184808-1298.avif);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: scroll;
+  background-position: center;
+}
+footer section {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin: auto;
+  padding: 80px;
+}
+footer section form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 50px;
+}
+footer section form h3 {
+  font-size: 32px;
+  color: #e2c581;
+  font-family: "mediumItalic";
+}
+footer section form .name-lastname, footer section form .email-phone {
+  display: flex;
+  flex-direction: row;
+  gap: 30px;
+}
+footer section form .name-lastname input, footer section form .email-phone input {
+  height: 30px;
+  width: 200px;
+  padding-left: 10px;
+  color: #e2c581;
+  font-family: "italic";
+  font-size: 20px;
+  background-color: transparent;
+  border: none;
+  border-bottom: 2px solid rgb(62, 41, 41);
+}
+footer section form .name-lastname input::-moz-placeholder, footer section form .email-phone input::-moz-placeholder {
+  font-size: 20px;
+  color: #e2c581;
+  font-family: "italic";
+}
+footer section form .name-lastname input::placeholder, footer section form .email-phone input::placeholder {
+  font-size: 20px;
+  color: #e2c581;
+  font-family: "italic";
+}
+footer section form .name-lastname input::-moz-placeholder:active, footer section form .email-phone input::-moz-placeholder:active {
+  color: rgba(226, 197, 129, 0.5);
+}
+footer section form .name-lastname input::placeholder:active, footer section form .email-phone input::placeholder:active {
+  color: rgba(226, 197, 129, 0.5);
+}
+footer section form .name-lastname input:hover, footer section form .email-phone input:hover {
+  cursor: pointer;
+  background-color: rgba(48, 38, 14, 0.5);
+  backdrop-filter: blur(8px);
+  border: 2px solid #4f432d;
+}
+footer section form button {
+  padding: 20px 16px;
+  width: 200px;
+  color: #e2c581;
+  font-size: 25px;
+  font-family: "italic";
+  border: none;
+  border-bottom: 1px solid rgb(62, 41, 41);
+  background-color: transparent;
+  letter-spacing: 0.1em;
+}
+footer section form button:hover {
+  background-color: rgba(48, 38, 14, 0.5);
+  border: 2px solid #251f14;
+}
+@keyframes move {
+  0% {
+    transform: translateX(-100%);
+    box-shadow: none;
+  }
+  100% {
+    transform: translateX(0);
+    transform: rotate(5deg);
+  }
+}
+@keyframes comeIn {
+  0% {
+    transform: translateX(200px);
+  }
+  100% {
+    transform: translateX(0);
+    transform: rotate(-5deg);
+  }
+}
+@keyframes fade {
+  0% {
+    opacity: 0;
+    transform: translateY(50vh);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }/*# sourceMappingURL=index.css.map */
