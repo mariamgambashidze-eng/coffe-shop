@@ -43,6 +43,10 @@ header .navigation ul {
   display: flex;
   flex-direction: row;
   gap: 15px;
+  align-items: center;
+}
+header .navigation ul .menuButton {
+  display: none;
 }
 header .navigation ul a {
   display: inline-block;
@@ -68,6 +72,28 @@ header .navigation ul a:hover {
 }
 header .navigation ul a:hover:after {
   width: 100%;
+}
+header .navigation ul a svg {
+  cursor: pointer;
+}
+header .navigation .sidebar {
+  position: fixed;
+  top: 5px;
+  right: 5px;
+  height: 50vh;
+  width: 250px;
+  z-index: 999;
+  background-color: rgba(59, 25, 16, 0.6);
+  backdrop-filter: blur(10px);
+  border-radius: 10px;
+  display: none;
+  flex-direction: column;
+  align-items: start;
+  padding-left: 20px;
+  padding-top: 20px;
+}
+header .navigation .sidebar svg:hover {
+  cursor: pointer;
 }
 header h2 {
   font-size: 20px;
@@ -365,8 +391,8 @@ main .card-section .capuccino p, main .card-section .cinnamon-latte p, main .car
 
 footer {
   width: 100%;
-  height: 100vh;
-  background-image: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url(./photos/coffee-shop-blur-drink-cup-cafe-hot-coffee-espresso-beverage-latte-table-cappuccino-white-caffeine-shop-background_184808-1298.avif);
+  height: auto;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.55)), url(./photos/coffee-shop-blur-drink-cup-cafe-hot-coffee-espresso-beverage-latte-table-cappuccino-white-caffeine-shop-background_184808-1298.avif);
   background-repeat: no-repeat;
   background-size: cover;
   background-attachment: scroll;
@@ -381,24 +407,33 @@ footer section {
   justify-content: space-between;
   margin: auto;
   padding: 80px;
+  gap: 40px;
 }
-footer section form {
+footer section .nav {
+  width: 100%;
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  gap: 20px;
+}
+footer section .nav form {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 50px;
 }
-footer section form h3 {
+footer section .nav form h3 {
   font-size: 32px;
   color: #e2c581;
   font-family: "mediumItalic";
+  text-align: center;
 }
-footer section form .name-lastname, footer section form .email-phone {
+footer section .nav form .name-lastname, footer section .nav form .email-phone {
   display: flex;
   flex-direction: row;
   gap: 30px;
 }
-footer section form .name-lastname input, footer section form .email-phone input {
+footer section .nav form .name-lastname input, footer section .nav form .email-phone input {
   height: 30px;
   width: 200px;
   padding-left: 10px;
@@ -409,29 +444,29 @@ footer section form .name-lastname input, footer section form .email-phone input
   border: none;
   border-bottom: 2px solid rgb(62, 41, 41);
 }
-footer section form .name-lastname input::-moz-placeholder, footer section form .email-phone input::-moz-placeholder {
+footer section .nav form .name-lastname input::-moz-placeholder, footer section .nav form .email-phone input::-moz-placeholder {
   font-size: 20px;
   color: #e2c581;
   font-family: "italic";
 }
-footer section form .name-lastname input::placeholder, footer section form .email-phone input::placeholder {
+footer section .nav form .name-lastname input::placeholder, footer section .nav form .email-phone input::placeholder {
   font-size: 20px;
   color: #e2c581;
   font-family: "italic";
 }
-footer section form .name-lastname input::-moz-placeholder:active, footer section form .email-phone input::-moz-placeholder:active {
+footer section .nav form .name-lastname input::-moz-placeholder:active, footer section .nav form .email-phone input::-moz-placeholder:active {
   color: rgba(226, 197, 129, 0.5);
 }
-footer section form .name-lastname input::placeholder:active, footer section form .email-phone input::placeholder:active {
+footer section .nav form .name-lastname input::placeholder:active, footer section .nav form .email-phone input::placeholder:active {
   color: rgba(226, 197, 129, 0.5);
 }
-footer section form .name-lastname input:hover, footer section form .email-phone input:hover {
+footer section .nav form .name-lastname input:hover, footer section .nav form .email-phone input:hover {
   cursor: pointer;
   background-color: rgba(48, 38, 14, 0.5);
   backdrop-filter: blur(8px);
   border: 2px solid #4f432d;
 }
-footer section form button {
+footer section .nav form button {
   padding: 20px 16px;
   width: 200px;
   color: #e2c581;
@@ -442,10 +477,70 @@ footer section form button {
   background-color: transparent;
   letter-spacing: 0.1em;
 }
-footer section form button:hover {
+footer section .nav form button:hover {
   background-color: rgba(48, 38, 14, 0.5);
   border: 2px solid #251f14;
 }
+footer section .nav .name h2 {
+  font-size: 30px;
+  letter-spacing: 0.1em;
+  font-family: "blackItalick";
+  color: #7b6a41;
+  position: relative;
+  top: 30px;
+  text-align: center;
+  transition: transform 0.3s ease;
+  position: relative;
+}
+footer section .nav .name h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 1px;
+  background-color: #e2c581;
+  transition: width 0.3s ease;
+}
+footer section .nav .name h2:hover {
+  color: #e2c581;
+  transform: scale(1.1);
+}
+footer section .nav .name h2:hover:after {
+  width: 100%;
+}
+footer section .nav .navigation ul {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 40px;
+}
+footer section .nav .navigation ul a {
+  font-size: 26px;
+  color: #7b6a41;
+  font-family: "mediumItalic";
+  transition: transform 0.3s ease;
+  position: relative;
+}
+footer section .nav .navigation ul a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 1px;
+  background-color: #e2c581;
+  transition: width 0.3s ease;
+}
+footer section .nav .navigation ul a:hover {
+  color: #e2c581;
+  transform: scale(1.1);
+}
+footer section .nav .navigation ul a:hover:after {
+  width: 100%;
+}
+
 @keyframes move {
   0% {
     transform: translateX(-100%);
@@ -473,5 +568,92 @@ footer section form button:hover {
   100% {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+@media (max-width: 890px) {
+  footer section .nav {
+    flex-direction: column;
+  }
+  footer section .name h2 {
+    display: none;
+  }
+  footer section .navigation ul a {
+    display: inline-block;
+    text-align: center;
+  }
+}
+@media (max-width: 586px) {
+  header .navigation ul .hideOnMobile {
+    display: none;
+  }
+  header .navigation ul .menuButton {
+    display: block;
+  }
+  header {
+    left: 10px;
+    right: 10px;
+  }
+  main section .container h1 {
+    font-size: 24px;
+  }
+}
+@media (max-width: 720px) {
+  main .fresh h2 {
+    font-size: 30px;
+    padding-left: 10px;
+    padding-right: 10px;
+    text-align: center;
+  }
+  main .fresh h2::before, main .fresh h2::after {
+    display: none;
+  }
+  main .fresh p span {
+    font-size: 16px;
+  }
+}
+@media (max-width: 450px) {
+  footer section {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  footer section .nav form {
+    width: 100%;
+  }
+  footer section .nav form .name-lastname, footer section .nav form .email-phone {
+    flex-direction: column;
+  }
+  main section .container .buttons {
+    gap: 10px;
+  }
+  main section .container .buttons .first, main section .container .buttons .second {
+    padding: 10px 12px;
+  }
+  main .fresh h2 {
+    font-size: 28px;
+  }
+  main .fresh .coffee-lifestyle .firstpart .firstpart1, main .fresh .coffee-lifestyle .firstpart .firstpart2 {
+    position: static;
+    top: auto;
+    right: auto;
+    left: auto;
+    bottom: auto;
+  }
+  main .fresh .coffee-lifestyle .secondpart .secondpart1, main .fresh .coffee-lifestyle .secondpart .secondpart2 {
+    position: static;
+    top: auto;
+    right: auto;
+    left: auto;
+    bottom: auto;
+  }
+  main .fresh .fresh-container .firstimg-container, main .fresh .fresh-container .thirdimg-container, main .fresh .fresh-container .secondimg-container {
+    width: 100%;
+    animation: none;
+    transform: none;
+  }
+  main .fresh .fresh-container .firstimg-container img, main .fresh .fresh-container .thirdimg-container img, main .fresh .fresh-container .secondimg-container img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    transform: none;
   }
 }/*# sourceMappingURL=index.css.map */

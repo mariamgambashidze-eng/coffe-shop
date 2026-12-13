@@ -44,7 +44,12 @@ header {
         display: flex;
         flex-direction: row;
         gap: 15px;
+        align-items:center;
 
+        .menuButton{
+            display: none;
+        }
+        
         a{
             display: inline-block;
             color: white;
@@ -71,11 +76,39 @@ header {
                 width: 100%;
             }
             }
+            svg{
+                cursor: pointer;
+            }
            
 
         }
-
     }
+    .navigation .sidebar{
+            position: fixed;
+            top:5px;
+            right:5px;
+            height:50vh;
+            width:250px;
+            z-index: 999;
+            background-color:rgb(59, 25, 16, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            display: none;
+            flex-direction: column;
+            align-items: start;
+            padding-left: 20px;
+            padding-top: 20px;
+
+            svg{
+                &:hover{
+                    cursor:pointer;
+                }
+            }
+
+
+
+
+        }
 
     h2{
         font-size: 20px;
@@ -105,6 +138,7 @@ header {
     }
 
 }
+
 
 %button-base{
     display: inline-block;
@@ -319,7 +353,6 @@ main{
                     }
                     h3{
                         font-size: 20px;
-                        // color:rgb(255, 255, 255);
                         color: rgb(49, 18, 18);
                         font-family: 'mediumItalic';
                         text-align: center;
@@ -373,9 +406,6 @@ main{
 
     }
     .card-section{
-        // display: flex;
-        // flex-wrap: wrap;
-        // flex-direction: row;
         gap: 15px;
         width: 100%;
         display: grid;
@@ -383,7 +413,6 @@ main{
         justify-content: space-evenly;
         padding-left: 20px;
         padding-right: 20px;
-        // margin:auto;
         .capuccino, .cinnamon-latte, .iced-americano-with-milk, .mocha{
             max-width: 300px;
             display: flex;
@@ -424,9 +453,8 @@ main{
 
 footer{
     width: 100%;
-    height: 100vh;
-
-    background-image: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url(./photos/coffee-shop-blur-drink-cup-cafe-hot-coffee-espresso-beverage-latte-table-cappuccino-white-caffeine-shop-background_184808-1298.avif);
+    height: auto;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.55)), url(./photos/coffee-shop-blur-drink-cup-cafe-hot-coffee-espresso-beverage-latte-table-cappuccino-white-caffeine-shop-background_184808-1298.avif);
     background-repeat: no-repeat;
     background-size: cover;
     background-attachment: scroll;
@@ -441,21 +469,32 @@ footer{
         justify-content: space-between;
         margin: auto;
         padding: 80px;
+        gap: 40px;
 
-        form{
-           display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 50px;
-            h3{
-                font-size: 32px;
-                color: #e2c581;
-                font-family: 'mediumItalic';
-            }
-           .name-lastname, .email-phone{
+        
+
+        .nav{
+            width: 100%;
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: space-between;
+            gap: 20px;
+            form{
                 display: flex;
-                flex-direction: row;
-                gap: 30px;
+                flex-direction: column;
+                align-items: center;
+                // width: 40%;
+                gap: 50px;
+                h3{
+                    font-size: 32px;
+                    color: #e2c581;
+                    font-family: 'mediumItalic';
+                    text-align: center;
+                }
+                .name-lastname, .email-phone{
+                    display: flex;
+                    flex-direction: row;
+                    gap: 30px;
 
                 input{
                     height: 30px;
@@ -505,12 +544,81 @@ footer{
                 }
             }
 
+            }
+
+            
+            .name{
+                h2{
+                    font-size: 30px;
+                    letter-spacing: 0.1em;
+                    font-family: 'blackItalick';
+                    color: #7b6a41;
+                    position: relative;
+                    top: 30px;
+                    text-align: center;
+                     transition: transform 0.3s ease;
+                        position: relative;
+                        &::after{
+                            content: "";
+                            position: absolute;
+                            left: 0;
+                            bottom: -4px;
+                            width: 0;
+                            height: 1px;
+                            background-color: #e2c581;
+                            transition: width 0.3s ease;
+                        }
+
+                        &:hover{
+                            color: #e2c581;
+                            transform:  scale(1.1);
+                            &:after{
+                            width: 100%;
+                        }
+
+                        }
+                }
+            }
+            .navigation{
+                ul{
+                   display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    text-align: center;
+                    gap: 40px;
+                    a{
+                        font-size: 26px;
+                        color:#7b6a41;
+                        font-family: 'mediumItalic';
+                        transition: transform 0.3s ease;
+                        position: relative;
+                        &::after{
+                            content: "";
+                            position: absolute;
+                            left: 0;
+                            bottom: -4px;
+                            width: 0;
+                            height: 1px;
+                            background-color: #e2c581;
+                            transition: width 0.3s ease;
+                        }
+
+                        &:hover{
+                            color: #e2c581;
+                            transform:  scale(1.1);
+                            &:after{
+                            width: 100%;
+                        }
+
+                        } 
+                    }
+                
+                }
+
+            }
+
         }
-
-        .navigation{}
-
     }
-
     
 
 }
@@ -547,6 +655,147 @@ footer{
         transform: translateY(0);
     }
 }
-@media (max-width: 1250px){
+@media (max-width: 890px){
+    footer{
+        section{
+            .nav{
+                flex-direction: column;
+            }
+            .name{
+                h2{
+                    display: none;
+                }
+            }
+            .navigation{
+                ul{
+                    a{
+                        display: inline-block;
+                        text-align: center;
+                    }
+                    
+                }
+            }
+        }
+    }
+}
+@media (max-width: 586px) {
+    header{
+        .navigation ul{
+            .hideOnMobile{
+                display: none;
+            }
+            .menuButton{
+                display: block;
+            }
+        }
+        left: 10px;
+        right: 10px;
+        
+    }
 
+    main{
+        section{
+            .container{
+                h1{
+                    font-size: 24px;
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 720px) {
+     main{
+        .fresh{
+            h2{
+                font-size: 30px;
+                padding-left: 10px;
+                padding-right: 10px;
+                text-align: center;
+                &::before, &::after{
+                    display: none;
+
+                }
+            }
+            p span{
+                font-size: 16px;
+            }
+        }
+    }
+}
+@media (max-width: 450px) {
+    footer{
+        section{
+            padding-left: 10px;
+            padding-right: 10px;
+            .nav{
+                form{
+                    
+                    width: 100%;
+                   
+                    .name-lastname, .email-phone{
+                        flex-direction: column;
+                    }
+                    
+                }
+            }
+        }
+    }
+    main{
+        section{
+            .container{
+                .buttons{
+                    gap: 10px;
+                    .first, .second{
+                        padding:10px 12px;
+                    }
+                }
+            }
+
+            
+            
+        }
+        .fresh{
+            h2{
+                font-size: 28px;
+            }
+             .coffee-lifestyle{
+                .firstpart{
+                    .firstpart1, .firstpart2{
+                        position: static;
+                        top: auto;
+                        right: auto;
+                        left: auto;
+                        bottom: auto;
+                    }
+                }
+                .secondpart{
+                    .secondpart1, .secondpart2{
+                        position: static;
+                        top: auto;
+                        right: auto;
+                        left: auto;
+                        bottom: auto;
+                    }
+                }
+            }
+
+            .fresh-container{
+                .firstimg-container, .thirdimg-container, .secondimg-container{
+                    width: 100%;
+                    animation: none;
+                    transform: none;
+                    img{
+                        width: 100%;
+                        max-width: 100%;
+                        height: auto;
+                        transform: none;
+                    }
+                }
+            }
+        }
+       
+
+    }
+    
 }
